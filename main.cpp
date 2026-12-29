@@ -41,6 +41,17 @@ class student {
     int getrollno() {
         return rollno;
     }
+    void save(ofstream &out) {
+        out<<name<<","<<rollno<<","<<email<<","<<branch<<endl;
+    }
+    bool load(ifstream &in) {
+        if (!(in>>rollno))return false;
+        in.ignore(1000,'\n');
+        getline(in,name);
+        getline(in,email);
+        getline(in,branch);
+        return true;
+    }
 };
 int main() {
     vector<student> students;
