@@ -56,6 +56,11 @@ class student {
 int main() {
     vector<student> students;
     int choice;
+    ifstream in("students.txt");
+    student s;
+    while (s.load(in)) {
+        students.push_back(s);
+    }
     while(true) {
         cout<<"1.ADD 2.LIST 3.SEARCH 4.DELETE 5.UPDATE 6.EXIT"<<endl;
         if (!(cin>>choice)) {break;}
