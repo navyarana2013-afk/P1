@@ -134,5 +134,9 @@ int main() {
             break;
         }
     }
+    ofstream out("students.txt");
+    for (int i=0;i<students.size();i++) {
+        students[i].save(out);
+    }
     return 0;
 }
